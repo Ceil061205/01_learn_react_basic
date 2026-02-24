@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const root = ReactDOM.createRoot(document.querySelector('#root'));
+    class App extends React.Component {
+      constructor() {
+        super()
+        this.state = {
+          counter: 0,
+          counter2: 90,
+          names: ['abc', 'cba'],
+
+          aaa: null,
+          bbb: undefined,
+          ccc: true,
+
+          obj: {
+            name: 'abc',
+            age: 18
+          },
+          firstName: 'x',
+          lastName: 'yz',
+          movies: [ "vvvv'", "def" ]
+        }
+        this.increment = this.increment.bind(this)
+      }
+
+      increment() {
+        this.setState({
+          counter: this.state.counter + 1
+        })
+      }
+
+      render() {
+        const { counter, names, aaa, bbb, ccc, obj, counter2 } = this.state
+        const { firstName, lastName } = this.state
+        const fullName = firstName + lastName
+        return (
+          <div>
+            {/*Number Array String直接显示出来*/}
+            <h2>{counter}</h2>
+            <button onClick={this.increment}>+</button>
+            <h2>{names}</h2>
+
+            {/*null undefined true false不显示 如果需要显示需要转成字符串 +"" Syring()*/}
+            <h2>{aaa}</h2>
+            <h2>{bbb}</h2>
+            <h2>{ccc}</h2>
+
+            {/*object类型不能作为子元素显示*/}
+            {/* <h2>{obj}</h2> */}
+            <h2>{obj.age}</h2>
+
+            {/*可以插入对应的表达式*/}
+            <h2>{10 + 20}</h2>
+            <h2>{counter2 + counter}</h2>
+            <h2>{fullName}</h2>
+
+            {/*可以插入三元运算符*/}
+            <h2>{ccc ? 'yes' : 'no'}</h2>
+
+            {/*可以调用方法获取结果*/}
+            <h2>{this.state.movies.map(movie => <div key={movie}>{movie}</div>)}</h2>
+            <h2>{this.getMovies()}</h2>
+          </div>
+        )
+      }
+      getMovies() {
+        return this.state.movies.map(movie => <div key={movie}>{movie}</div>)
+      }
+    }
+    root.render(<App />)
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- 添加依赖 -->
+  <!-- react react-dom babel -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+    const root = ReactDOM.createRoot(document.querySelector('#root'));
+    class App extends React.Component {
+      constructor() {
+        super()
+        this.state = {
+          movies: [
+            "The Shawshank Redemption",
+            "The Godfather",
+            "The Dark Knight",
+          ]
+        }
+      }
+
+      render() {
+        // const liEls = []
+        // for (let i = 0; i < this.state.movies.length; i++) {
+        //   const movie = this.state.movies[i];
+        //   const liEl = <li>{movie}</li>
+        //   liEls.push(liEl)
+        // }
+
+
+        // map方法返回一个新数组 里面的每一项都是li元素
+        const liEls = this.state.movies.map(movie => <li>{movie}</li>)
+        
+        // 不允许有多个根元素 需要一个父元素包裹
+        // {} 支持放数组 不能放对象 不能放字符串 不能放数字 不能放布尔值 不能放null undefined
+        return (
+          <div>
+            <h2>电影列表展示</h2>
+            <ul>
+              {liEls}
+            </ul>
+          </div>
+        )
+      }
+    }
+    root.render(<App />)
+  </script>
+</body>
+</html>

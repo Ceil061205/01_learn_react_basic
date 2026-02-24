@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="root"></div>
+  <!-- <script src="../lib/react.js"></script>
+  <script src="../lib/react-dom.js"></script>
+  <script src="../lib/babel.js"></script> -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+    // 类组件 类名必须大写
+    class App extends React.Component {
+      // 组件数据
+      // 参与页面更新的数据放在state中
+      constructor() {
+        super()
+        this.state = {
+          msg: 'Hello, React!'
+        }
+
+        // 提前绑定this  组件方法中this指向组件实例
+        this.changeMsg = this.changeMsg.bind(this) // 绑定this
+      }
+      
+      // 组件方法
+      // 类里面的方法默认严格模式 所以this指向undefined 需要手动绑定this
+      changeMsg() {
+        console.log(this);
+        this.setState({ msg: 'Hello, React! I am updated.' })
+      }
+
+
+      // 渲染的内容render方法
+      render() {
+        console.log('render this:', this);
+        return (
+          <div>
+            <h2>{this.state.msg}</h2>
+            <button onClick={this.changeMsg.bind(this)}>update</button>
+            <button onClick={this.changeMsg}>update</button>
+          </div>
+        )
+      }
+    }
+    // const app = new App()
+    // const foo = app.changeMsg
+    // foo() // 默认指向window  严格模式下this指向undefined
+
+    // function bar() {
+    //   console.log('bar this:', this);
+    // }
+    // bar() //babel 默认加上use strict 所以this指向undefined
+
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(
+      <App />
+    );
+  </script>
+</body>
+
+</html>
