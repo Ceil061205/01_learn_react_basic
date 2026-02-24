@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const root = ReactDOM.createRoot(document.querySelector('#root'));
+    class App extends React.Component {
+      constructor() {
+        super()
+        this.state = {
+          isReady: false,
+          friend: {
+            name: "Raven",
+            age: 18
+          }
+        }
+      }
+
+      render() {
+        const { isReady, friend } = this.state
+        let showElement = null
+        // 方式一
+        if(!isReady) {
+          showElement = <h2>Loading...</h2>
+        } else {
+          showElement = <h2>yes</h2>
+        }
+        return (
+          <div>
+            {/*条件渲染的使用方式一：通过变量来控制显示内容*/}
+            {showElement}
+
+            {/*条件渲染的使用方式二：通过三元表达式来控制显示内容*/}
+            {isReady ? <h2>yes</h2> : <h2>Loading...</h2>}
+
+            {/*条件渲染的使用方式三：通过&&来控制显示内容 当一个内容有可能为undefined 有值的时候才显示*/}
+            {friend && <div>{friend.name} - {friend.age}</div>}
+          </div>
+        )
+      }
+    }
+    root.render(<App />)
+  </script>
+</body>
+
+</html>

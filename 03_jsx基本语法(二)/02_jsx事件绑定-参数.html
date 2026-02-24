@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const root = ReactDOM.createRoot(document.querySelector('#root'));
+    class App extends React.Component {
+      constructor() {
+        super()
+        this.state = {
+          counter: 0,
+        }
+        // 绑定方式一
+        this.increment = this.increment.bind(this)
+      }
+
+      increment() {
+        this.setState({
+          counter: this.state.counter + 1
+        })
+      }
+
+      btnClick(e, arg) {
+        console.log('111', this, e, arg)
+      }
+
+
+      render() {
+        const { counter } = this.state
+
+        return (
+          <div>
+            {/*event参数传递*/}
+            <button onClick={(e) => this.btnClick(e)}>点击</button>
+
+            {/*传递额外的参数*/}
+            {<button onClick={(e) => this.btnClick(e, 'abc')}>点击2</button>}
+          </div>
+        )
+      }
+    }
+    root.render(<App />)
+  </script>
+</body>
+
+</html>

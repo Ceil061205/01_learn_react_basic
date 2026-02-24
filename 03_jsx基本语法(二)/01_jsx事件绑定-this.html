@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const root = ReactDOM.createRoot(document.querySelector('#root'));
+    class App extends React.Component {
+      constructor() {
+        super()
+        this.state = {
+          counter: 0,
+        }
+        // 绑定方式一
+        this.increment = this.increment.bind(this)
+      }
+
+      increment() {
+        this.setState({
+          counter: this.state.counter + 1
+        })
+      }
+
+      btn2Click = () => {
+        console.log('222', this)
+      }
+
+      render() {
+        const { counter } = this.state
+
+        return (
+          <div>
+            <h2>{counter}</h2>
+            <button onClick={this.increment}>点击+1</button>
+
+            {/* 绑定方式二 es6 class fields */}
+            {<button onClick={this.btn2Click}>点击</button>}
+
+            {/* 绑定方式三 直接在jsx中使用箭头函数 */}
+            {<button onClick={() => this.increment()}>点击+1</button>}
+          </div>
+        )
+      }
+    }
+    root.render(<App />)
+  </script>
+</body>
+
+</html>

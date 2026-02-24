@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <script src="./data.js"></script>
+  <script src="./format.js"></script>
+
+  <script type="text/babel">
+    const root = ReactDOM.createRoot(document.querySelector('#root'));
+    class App extends React.Component {
+      constructor() {
+        super()
+        this.state = {
+          books: books
+        }
+      }
+
+      increment(index) {
+        const newBooks = [...this.state.books]
+        newBooks[index].num += 1
+        this.setState({
+          books: newBooks
+        })
+      }
+
+      decrement(index) {
+        const newBooks = [...this.state.books]
+        newBooks[index].num -= 1
+        this.setState({
+          books: newBooks
+        })
+      }
+
+      changeNum(index, num) {
+        const newBooks = [...this.state.books]
+        newBooks[index].num += num
+        this.setState({
+          books: newBooks
+        })
+      }
+
+      delete(index) {
+        const newBooks = [...this.state.books]
+        newBooks.splice(index, 1)
+        this.setState({
+          books: newBooks
+        })
+      }
+
+      renderBooks() {
+        const { books } = this.state
+        const totalPrice = books.reduce((pre, item) => {
+          return pre + item.price * item.num
+        }, 0)
+        return ( <div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>书名</th>
+                <th>价格</th>
+                <th>数量</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                books.map((item, index) => {
+                  return (
+                    <tr key={item.id}>
+                      <td>{item.id}</td>
+                      <td>{item.name}</td>
+                      <td>{formatPrice(item.price)}</td>
+                      <td>
+                        <button disabled={item.num <= 1} onClick={() => this.changeNum(index, -1)}>-</button>
+                        {item.num}
+                        <button onClick={() => this.changeNum(index, 1)}>+</button>
+                      </td>
+                      <td>
+                        <button onClick={() => this.delete(index)}>删除</button>
+                      </td>
+                    </tr>
+                  )
+                })
+              }
+            </tbody>
+          </table>
+
+          <h2>总价格: {formatPrice(totalPrice)}</h2>
+        </div>)
+      }
+      renderEmpty() {
+        return (
+          <div>
+            <h2>购物车空空如也~</h2>
+          </div>
+        )
+      }
+      render() {
+        const { books } = this.state
+        return (
+          books.length > 0 ? this.renderBooks() : this.renderEmpty()
+        )
+      }
+    }
+    root.render(<App />)
+  </script>
+</body>
+
+</html>

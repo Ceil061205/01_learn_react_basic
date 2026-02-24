@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const root = ReactDOM.createRoot(document.querySelector('#root'));
+    class App extends React.Component {
+      constructor() {
+        super()
+        this.state = {
+          students: [
+            { id: 1, name: 'Raven', age: 18 },
+            { id: 2, name: 'Jack', age: 19 },
+            { id: 3, name: 'Rose', age: 17 },
+            { id: 4, name: 'Lucy', age: 20 },
+            { id: 5, name: 'Tom', age: 21 },
+          ]
+        }
+      }
+      render() {
+        const { students } = this.state
+        const filterS = students.filter(student => student.age > 18)
+        const sliceS = filterS.slice(0, 2)
+        return (
+          <div>
+            <ul>
+              {students.filter(item => item.age > 18).slice(0, 2).map(student => (
+                <li key={student.id}>{student.name} - {student.age}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    }
+    root.render(<App />)
+  </script>
+</body>
+
+</html>
